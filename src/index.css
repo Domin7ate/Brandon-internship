@@ -10,3 +10,12 @@
 @import "./css/styles/style.css";
 @import "./css/colors/scheme-01.css";
 @import "./css/styles/coloring.css";
+
+#section-collections .slick-prev:before,
+#section-collections .slick-next:before {
+  color: black;
+}
+
+#section-collections .slick-slide {
+  padding: 0 10px;
+}

@@ -24,6 +24,10 @@ const HotCollections = () => {
     speed: 500,
     slidesToShow: 4,
     slidesToScroll: 1,
+    responsive: [
+      { breakpoint: 992, settings: { slidesToShow: 2 } },
+      { breakpoint: 576, settings: { slidesToShow: 1 } },
+    ],
   };
   return (
     <section id="section-collections" className="no-bottom">
@@ -35,7 +39,7 @@ const HotCollections = () => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
-          <Slider {...settings}>
+          <Slider key={collections.length} {...settings}>
             {collections.map((collection) => (
               <div key={collection.id}>
                 <div className="nft_coll">
