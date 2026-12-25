@@ -8,6 +8,50 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
+function HotCollections() {
+  const [collections, setCollections] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadCollections() {
+      try {
+        const response = await fetch("/your-api-endpoint");
+        const data = await response.json();
+        setCollections(data);
+      } catch (error) {
+        console.error("Could not load hot collections:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    loadCollections();
+  }, []);
+
+  if (isLoading) {
+    return (
+      <div className="hot-collections">
+        {Array.from({ length: 4 }, (_, index) => (
+          <div className="collection-card skeleton" key={index}>
+            <div className="skeleton__image" />
+            <div className="skeleton__line" />
+            <div className="skeleton__line skeleton__line--short" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div className="hot-collections">
+      {collections.map((collection) => (
+        <CollectionCard key={collection.id} collection={collection} />
+      ))}
+    </div>
+  );
+}
+
+
 const HotCollections = () => {
   const [collections, setCollections] = useState([]);
   useEffect(() => {
