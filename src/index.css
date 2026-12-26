@@ -12,7 +12,9 @@
 @import "./css/styles/coloring.css";
 
 #section-collections .slick-prev:before,
-#section-collections .slick-next:before {
+#section-collections .slick-next:before,
+#section-items .slick-prev::before,
+#section-items .slick-next::before {
   color: black;
 }
 
