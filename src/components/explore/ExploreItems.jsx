@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
 function Countdown() {
   // 5h 30m 32s in seconds
@@ -56,7 +58,7 @@ const ExploreItems = () => {
         {items.map((item) => (
           <div
             key={item.id}
-            className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
+            className="item"
             style={{ display: "block", backgroundSize: "cover" }}
           >
             <div className="nft__item">
@@ -112,7 +114,7 @@ const ExploreItems = () => {
           </div>
         ))}
       </Slider>
-      <div className="col-md-12 text-center">
+      <div className="item text-center">
         <Link to="" id="loadmore" className="btn-main lead">
           Load more
         </Link>

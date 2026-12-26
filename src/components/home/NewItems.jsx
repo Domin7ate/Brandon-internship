@@ -6,7 +6,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 function Countdown() {
-  const [totalSeconds, setTotalSeconds] = useState((5 * 3600) + (30 * 60) + 32);
+  const [totalSeconds, setTotalSeconds] = useState(5 * 3600 + 30 * 60 + 32);
 
   useEffect(() => {
     if (totalSeconds <= 0) return;
@@ -20,9 +20,7 @@ function Countdown() {
   const seconds = totalSeconds % 60;
 
   return (
-    <div className="de_countdown">
-      {`${hours}h ${minutes}m ${seconds}s`}
-    </div>
+    <div className="de_countdown">{`${hours}h ${minutes}m ${seconds}s`}</div>
   );
 }
 
@@ -60,10 +58,7 @@ const NewItems = () => {
           </div>
           <Slider key={items.length} {...settings}>
             {items.map((item) => (
-              <div
-                className="item"
-                key={item.id}
-              >
+              <div className="new-items__slide" key={item.id}>
                 <div className="nft__item">
                   <div className="author_list_pp">
                     <Link
@@ -83,9 +78,9 @@ const NewItems = () => {
                   <div className="nft__item_wrap">
                     <div className="nft__item_extra">
                       <div className="nft__item_buttons">
-                        <button>{BuyNow}</button>
+                        <button>BuyNow</button>
                         <div className="nft__item_share">
-                          <h4>{Share}</h4>
+                          <h4>Share</h4>
                           <a href="" target="_blank" rel="noreferrer">
                             <i className="fa fa-facebook fa-lg"></i>
                           </a>

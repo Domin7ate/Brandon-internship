@@ -27,12 +27,7 @@
 
 .skeleton__image {
   height: 160px;
-  background: linear-gradient(
-    90deg,
-    #e8e8e8 25%,
-    #f5f5f5 50%,
-    #e8e8e8 75%
-  );
+  background: linear-gradient(90deg, #e8e8e8 25%, #f5f5f5 50%, #e8e8e8 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
 }
@@ -52,4 +47,22 @@
   to {
     background-position: -200% 0;
   }
+}
+
+#section-items .slick-slide {
+  padding: 0 10px;
+}
+
+#section-items .nft__item_wrap {
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+#section-items .new-items__slide {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#section-items .new-items__slide .nft__item {
+  width: 100%;
 }
