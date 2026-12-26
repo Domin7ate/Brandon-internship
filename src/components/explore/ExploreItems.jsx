@@ -29,9 +29,7 @@ function Countdown({ expiryDate }) {
   const seconds = secondsLeft % 60;
 
   return (
-    <div className="de_countdown">
-      {`${hours}h ${minutes}m ${seconds}s`}
-    </div>
+    <div className="de_countdown">{`${hours}h ${minutes}m ${seconds}s`}</div>
   );
 }
 
@@ -42,17 +40,12 @@ const ExploreItems = () => {
 
   useEffect(() => {
     axios
-      .get("https://us-central1-nft-cloud-functions.cloudfunctions.net/explore")
+      .get(
+        `https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter=${filter}`,
+      )
       .then((response) => setItems(response.data || []))
       .catch((error) => console.error(error));
-  }, []);
-
-  const sortedItems = [...items].sort((a, b) => {
-    if (filter === "price_low_to_high") return a.price - b.price;
-    if (filter === "price_high_to_low") return b.price - a.price;
-    if (filter === "likes_high_to_low") return b.likes - a.likes;
-    return 0;
-  });
+  }, [filter]);
 
   return (
     <>
@@ -72,10 +65,10 @@ const ExploreItems = () => {
         </select>
       </div>
 
-      {sortedItems.slice(0, visibleCount).map((item, index) => (
+      {items.slice(0, visibleCount).map((item, index) => (
         <div
           key={item.id || index}
-          className="new-items__slide"
+          className="col-lg-3 col-md-6 col-sm-6 col-xs-12"
           style={{ display: "block", backgroundSize: "cover" }}
         >
           <div className="nft__item">
@@ -91,7 +84,9 @@ const ExploreItems = () => {
             </div>
 
             <Countdown
-              expiryDate={item.expiryDate ? new Date(item.expiryDate).getTime() : null}
+              expiryDate={
+                item.expiryDate ? new Date(item.expiryDate).getTime() : null
+              }
             />
 
             <div className="nft__item_wrap">
@@ -135,7 +130,7 @@ const ExploreItems = () => {
         </div>
       ))}
 
-      {visibleCount < sortedItems.length && (
+      {visibleCount < items.length && (
         <div className="item text-center">
           <button
             type="button"
