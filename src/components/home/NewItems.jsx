@@ -5,6 +5,25 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
+function Countdown() {
+  const [totalSeconds, setTotalSeconds] = useState(5 * 3600 + 30 * 60 + 32);
+
+  useEffect(() => {
+    if (totalSeconds <= 0) return;
+    const timer = setInterval(() => {
+      setTotalSeconds((prev) => prev - 1);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [totalSeconds]);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  return (
+    <div className="de_countdown">{`${hours}h ${minutes}m ${seconds}s`}</div>
+  );
+}
+
 const NewItems = () => {
   const [items, setItems] = useState([]);
   useEffect(() => {
@@ -24,22 +43,22 @@ const NewItems = () => {
     responsive: [
       { breakpoint: 992, settings: { slidesToShow: 2 } },
       { breakpoint: 576, settings: { slidesToShow: 1 } },
-    ]
+    ],
   };
 
-      return (
-      <section id="section-items" className="no-bottom">
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-12">
-              <div className="text-center">
-                <h2>New Items</h2>
-                <div className="small-border bg-color-2"></div>
-              </div>
+  return (
+    <section id="section-items" className="no-bottom">
+      <div className="container">
+        <div className="row">
+          <div className="item">
+            <div className="text-center">
+              <h2>New Items</h2>
+              <div className="small-border bg-color-2"></div>
             </div>
-            <Slider key={items.length} {...settings}>{items.map((item) =>
-            <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={item.id}>
-                
+          </div>
+          <Slider key={items.length} {...settings}>
+            {items.map((item) => (
+              <div className="new-items__slide" key={item.id}>
                 <div className="nft__item">
                   <div className="author_list_pp">
                     <Link
@@ -52,7 +71,9 @@ const NewItems = () => {
                       <i className="fa fa-check"></i>
                     </Link>
                   </div>
-                  <div className="de_countdown">5h 30m 32s</div>
+                  {item.expiryDate && (
+                    <Countdown expiryDate={item.expiryDate} />
+                  )}
 
                   <div className="nft__item_wrap">
                     <div className="nft__item_extra">
@@ -93,12 +114,12 @@ const NewItems = () => {
                   </div>
                 </div>
               </div>
-            )}
-            </Slider>
-          </div>
+            ))}
+          </Slider>
         </div>
-      </section>
-    );
+      </div>
+    </section>
+  );
 };
 
 export default NewItems;
