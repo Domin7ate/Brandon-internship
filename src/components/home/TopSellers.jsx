@@ -2,9 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
 import axios from "axios";
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+
 
 const TopSellers = () => {
   const [sellers, setSellers] = useState([]);
@@ -40,7 +38,6 @@ const TopSellers = () => {
           </div>
           <div className="col-md-12">
             <ol className="author_list">
-              <Slider key={sellers.length} {...settings}>
                 {sellers.map((seller) => (
                   <li key={seller.id}>
                     <div className="author_list_pp">
@@ -54,12 +51,11 @@ const TopSellers = () => {
                       </Link>
                     </div>
                     <div className="author_list_info">
-                      <Link to="/author">{seller.name}</Link>
-                      <span>{seller.price}ETH</span>
+                      <Link to="/author">{seller.authorName}</Link>
+                      <span>{seller.price} ETH</span>
                     </div>
                   </li>
                 ))}
-              </Slider>
             </ol>
           </div>
         </div>
